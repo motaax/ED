@@ -1,16 +1,17 @@
 #include "Bst.h"
-
 using namespace std;
 
 int main() {
     BST tree;
 
-    for(int i = 1; i < 10; i++) {
-        tree.insert(i);
+    for(int i = 1; i <= 10; i++) {
+        tree.insert(rand() % 100);
     }
 
-    tree.pre_ordem();
-    cout << "\n";
+    cout << "nos da árvore: ";
+    tree.preorder();
+    cout << endl;
 
-    return 0;
+    tree.bshow();
+    cout << "minimo: " << tree.minimo() << endl;
 }
