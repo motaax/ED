@@ -193,7 +193,7 @@ int BST::predecessor(int k) {
     }
     Node *pred = predecessor(no, root);
     if (pred == nullptr) {
-        throw std::runtime_error("A chave nao possui antecessor.");
+        throw std::runtime_error("A chave nao tem antecessor.");
     }
     return pred->key;
 }
