@@ -79,10 +79,26 @@ void Tree::_bshow(Node *node, std::string heranca) {
 }
 
 std::string Tree::find_path(int value) {
-    // TODO
+    return _find_path(_root, value);
 }
 
 std::string Tree::_find_path(Node *node, int value) {
-    // TODO
-}   
+    if (node == nullptr) {
+        return "!";
+    }
+    if (node->key == value) {
+        return "x";
+    }
 
+    std::string left_path = _find_path(node->left, value);
+    if (left_path != "!") {
+        return "l" + left_path;
+    }
+
+    std::string right_path = _find_path(node->right, value);
+    if (right_path != "!") {
+        return "r" + right_path;
+    }
+
+    return "!";
+} 

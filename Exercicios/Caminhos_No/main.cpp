@@ -3,14 +3,13 @@
 #include "Tree.h"
 using namespace std;
 
-int main()
-{
-	string line;
-    getline(cin, line);
-    Tree bt(line);
+int main() {
+    std::string serial;
+    std::getline(std::cin, serial);
     int value;
-    cin >> value;
-    string path = bt.find_path(value);
-    cout << path << endl;
-	return 0;
+    std::cin >> value;
+
+    Tree tree(serial);
+    std::cout << tree.find_path(value) << std::endl;
+    return 0;
 }

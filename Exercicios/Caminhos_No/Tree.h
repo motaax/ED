@@ -8,7 +8,7 @@ struct Node;
 class Tree {
 public:
     Tree(std::string serial);
-    void inorder();   // percurso em ordem simetrica
+    void inorder();   
     void bshow();
     std::string find_path(int value);
     ~Tree();
