@@ -85,18 +85,27 @@ void Tree::_bshow(Node *node, std::string heranca) {
         _bshow(node->left, heranca + "l");
 }
 
-int Tree::size() { //TODO
-    
+int Tree::size() {
+    return _size(_root);
 }
 
-int Tree::_size(Node *node) { // TODO
-    
+int Tree::_size(Node *node) {
+    if (node == nullptr) {
+        return 0;
+    }
+    return 1 + _size(node->left) + _size(node->right);
 }
 
-int Tree::height() { // TODO
-
+int Tree::height() {
+    return _height(_root);
 }
 
-int Tree::_height(Node *node) { // TODO
+int Tree::_height(Node *node) {
+    if (node == nullptr) {
+        return 0;
+    }
+    int leftHeight = _height(node->left);
+    int rightHeight = _height(node->right);
     
+    return 1 + (leftHeight > rightHeight ? leftHeight : rightHeight);
 }
