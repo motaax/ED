@@ -5,8 +5,6 @@ using namespace std;
 int main() {
     List list; // cria lista vazia
 
-    // ler os elementos da entrada. Para parar a leitura, digite
-    // CTRL+D (no linux) ou CTRL+Z (no windows)
     int value;
     while(cin >> value) 
         list.push_back(value);

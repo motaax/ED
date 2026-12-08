@@ -82,26 +82,37 @@ public:
         return iterator(m_head);
     }
 
-    /**
-     * Funcao que ordena os elementos da lista em ordem crescente.
-     * Esta funcao ordena a lista usando o algoritmo insertionsort.
-     * Para implementar esta funcao, voce deve satisfazer as 
-     * seguintes restricoes:
-     * 1 - Nao eh permitido usar arrays ou outras estruturas de
-     *     dados auxiliares, inclusive, nao eh permitido instanciar
-     *     nodes adicionais. Voce pode declarar variaveis ponteiro
-     *     auxiliares para te ajudar.
-     * 2 - Seu algoritmo deve ter complexidade de pior caso O(n^2), 
-     *     assim como a versao original dele para vetores.
-     * 3 - Nao eh permitido usar funcoes auxiliares. 
-     *     Da para fazer tudo dentro da funcao insertionsort.
-     * Dica: Note que você precisara caminhar pela lista. Voce nao
-     * precisa de iterador para caminhar pela lista, pois ja esta
-     * dentro da classe. Para caminhar pela lista use ponteiros, igual
-     * fizemos em sala. 
-     */
     void insertionsort() {
-        // fazer
+        if (m_size <= 1) {
+        return;
+    }
+
+    Node *curr = m_head->next->next;
+
+    while (curr != m_head) {
+        Node *nextNode = curr->next; // Salva o próximo nó antes de mover 'curr'
+        Node *pos = curr->prev;
+
+        // Busca para onde 'curr' deve ser inserido
+        while (pos != m_head && pos->value > curr->value) {
+            pos = pos->prev;
+        }
+
+        // Só religa os ponteiros se 'curr' precisar
+        if (pos->next != curr) {
+            //Remove 'curr' da posição atual
+            curr->prev->next = curr->next;
+            curr->next->prev = curr->prev;
+
+            //Insere 'curr' imediatamente após 'pos'
+            curr->next = pos->next;
+            curr->prev = pos;
+            pos->next->prev = curr;
+            pos->next = curr;
+        }
+
+        curr = nextNode;
+    }
     }
 };
 
