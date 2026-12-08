@@ -82,31 +82,32 @@ public:
         return iterator(m_head);
     }
 
-    /**
-     * Funcao que ordena os elementos da lista em ordem crescente.
-     * Esta funcao ordena a lista usando o algoritmo bubblesort.
-     * Para implementar esta funcao, voce deve satisfazer as 
-     * seguintes restricoes:
-     * 1 - Nao eh permitido usar arrays ou outras estruturas de
-     *     dados auxiliares, inclusive, nao eh permitido instanciar
-     *     nodes adicionais. Voce pode declarar variaveis ponteiro
-     *     auxiliares para te ajudar.
-     * 2 - Seu algoritmo deve ter complexidade de pior caso O(n^2), 
-     *     assim como a versao original dele para vetores.
-     * O objetivo aqui eh pegar o algoritmo bubblesort que vimos em sala
-     * e implementar uma versao equivalente dele para listas. Nao eh 
-     * obrigatorio usar dois loops for, se voce quiser usar loop while ou 
-     * do-while, voce pode usar. O que voce nao pode fazer eh escrever 
-     * um algoritmo que nao seja o bubblesort.
-     * Voce pode implementar tanto o bubblesort melhorado quanto o bubblesort
-     * nao-melhorado: fica ao seu criterio.
-     * Dica: Note que você precisara caminhar pela lista. Voce nao
-     * precisa de iterador para caminhar pela lista, pois ja esta
-     * dentro da classe. Para caminhar pela lista use ponteiros, igual
-     * fizemos em sala. 
-     */
     void bubblesort() {
-        // Fazer
+        if(m_size <= 1) {
+            return;
+        }
+
+        bool trocou = true;
+        Node *end = m_head; //Marca a parte ordenada no final da lista
+
+        while(trocou) {
+            trocou = false;
+            Node *curr = m_head->next;
+
+            while(curr->next != end) {
+                if(curr->value > curr->next->value) {
+                    int temp = curr->value;
+                    curr->value = curr->next->value;
+                    curr->next->value = temp;
+
+                    trocou = true;
+                }
+
+                curr = curr->next;
+            }
+
+            end = curr;
+        }
     }
 };
 
